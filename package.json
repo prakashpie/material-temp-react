@@ -1,0 +1,84 @@
+{
+  "name": "@codepie/react-material-expressive",
+  "version": "0.1.0",
+  "private": false,
+  "description": "A React UI library implementing Material Design Expressive traits using Headless UI and Tailwind CSS.",
+  "keywords": [
+    "react",
+    "ui",
+    "material-design",
+    "material-3",
+    "expressive",
+    "material-expressive",
+    "headless-ui",
+    "tailwind-css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codepie-io/react-material-expressive.git"
+  },
+  "author": "Prakash Bharti <prakash.codepie@gmail.com>",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.es.js",
+      "require": "./dist/index.umd.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "main": "dist/index.umd.js",
+  "module": "dist/index.es.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "npm run gen:tokens && vite",
+    "build": "npm run clean && npm run gen:tokens && tsc -p tsconfig.build.json && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier . --write",
+    "clean": "rm -rf dist",
+    "gen:tokens": "tsx scripts/generate-tokens.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.1",
+    "clsx": "^2.1.1",
+    "postcss": "^8.5.3",
+    "tailwind-merge": "^2.3.0",
+    "tailwind-variants": "^1.0.0"
+  },
+  "peerDependencies": {
+    "@headlessui/react": "^2.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.23.0",
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.1",
+    "@typescript-eslint/eslint-plugin": "^8.29.0",
+    "@typescript-eslint/parser": "^8.29.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.23.0",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-prettier": "^5.2.6",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "prettier": "^3.5.3",
+    "rimraf": "^6.0.1",
+    "tailwindcss": "^4.1.1",
+    "tsx": "^4.19.2",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.4",
+    "vite-plugin-dts": "^4.5.0"
+  }
+}

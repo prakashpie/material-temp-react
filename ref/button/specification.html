@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material 3 Buttons - Technical Specifications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono&display=swap"
+        rel="stylesheet">
+  <style>
+    :root {
+      --m3-primary: #6750A4;
+      --m3-secondary: #625B71;
+      --m3-surface: #FEF7FF;
+      --m3-outline: #79747E;
+      --m3-font: 'Roboto', sans-serif;
+      --m3-mono: 'Roboto Mono', monospace;
+    }
+
+    body {
+      font-family: var(--m3-font);
+      background-color: var(--m3-surface);
+      color: #1C1B1F;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    header {
+      border-bottom: 1px solid #CAC4D0;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 48px;
+      border-bottom: 1px solid #E6E1E5;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 32px;
+      color: var(--m3-primary);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .anatomy-card {
+      background: white;
+      border: 1px solid #CAC4D0;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    /* CSS Representation of the "Pictures" */
+    .button-mockup {
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 24px;
+      border-radius: 20px;
+      background: var(--m3-primary);
+      color: white;
+      font-weight: 500;
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .measurement {
+      position: absolute;
+      font-family: var(--m3-mono);
+      font-size: 10px;
+      color: #BA1A1A;
+      border-left: 1px solid #BA1A1A;
+      border-right: 1px solid #BA1A1A;
+    }
+
+    .height-line {
+      right: -30px;
+      height: 40px;
+      border-top: 1px solid #BA1A1A;
+      border-bottom: 1px solid #BA1A1A;
+      display: flex;
+      align-items: center;
+      padding-left: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: white;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #E6E1E5;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #F4EFF4;
+      font-weight: 500;
+    }
+
+    .token {
+      font-family: var(--m3-mono);
+      background: #F4EFF4;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #1D192B;
+    }
+
+    .icon-sample {
+      margin-right: 8px;
+      width: 18px;
+      height: 18px;
+      background: currentColor;
+      mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'/></svg>") no-repeat center;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Common Buttons Specs</h1>
+    <p>Buttons communicate actions that users can take. These specs cover elevated, filled, tonal, outlined, and text
+      buttons.</p>
+  </header>
+
+  <section id="Types">
+    <h2>Types</h2>
+    <div>
+      <img _ngcontent-jtx-c39="" loading="lazy" class="ng-star-inserted" src="../assets/unnamed.png"
+           alt="Diagram comparing buttons with toggle buttons." style="aspect-ratio: 3.41333 / 1;">
+    </div>
+    <div class="">
+      <ul>
+        <li>1. Default button</li>
+        <li>2. Toggle button</li>
+      </ul>
+    </div>
+    <div class="table-wrapper">
+      <table style="width:100%">
+        <thead>
+        <tr>
+          <th>Type</th>
+          <th style="text-align:center">Original M3</th>
+          <th style="text-align:center">M3 Expressive</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>Default</td>
+          <td>Available</td>
+          <td>Available</td>
+        </tr>
+        <tr>
+          <td>Toggle (selection)</td>
+          <td>--</td>
+          <td>Available</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="Configurations">
+    <h2>Configurations</h2>
+    <div>
+      <img _ngcontent-jtx-c39="" loading="lazy" class="ng-star-inserted" src="../assets/button-configurations.png"
+           alt="Diagram showing configurations of buttons." style="aspect-ratio: 1.68699 / 1;">
+    </div>
+    <div class="">
+      <ul>
+        <li>1. Size</li>
+        <li>2. Shape</li>
+        <li>3. Color</li>
+        <li>4. Small button padding</li>
+      </ul>
+    </div>
+    <div class="table-wrapper">
+      <table style="width:100%">
+        <thead>
+        <tr>
+          <th>Category<br></th>
+          <th>Configuration<br></th>
+          <th style="text-align:center">Original M3<br></th>
+          <th style="text-align:center">M3 Expressive<br></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td rowspan="2"><span style="white-space:pre-wrap" id="isPasted">Size</span></td>
+          <td><span style="white-space:pre-wrap" id="isPasted">Small (default)</span></td>
+          <td><span style="white-space:pre-wrap" id="isPasted">Available</span></td>
+          <td>Available</td>
+        </tr>
+        <tr>
+          <td>XS, M, L, XL</td>
+          <td>--</td>
+          <td>Available</td>
+        </tr>
+        <tr>
+          <td rowspan="2">Shape</td>
+          <td>Round (default)</td>
+          <td>Available</td>
+          <td>Available</td>
+        </tr>
+        <tr>
+          <td>Square</td>
+          <td>--</td>
+          <td>Available</td>
+        </tr>
+        <tr>
+          <td>Color</td>
+          <td>Elevated, filled (default), tonal, outlined, standard</td>
+          <td>Available</td>
+          <td>Available</td>
+        </tr>
+        <tr>
+          <td rowspan="2">Small button padding</td>
+          <td>24dp</td>
+          <td>Available</td>
+          <td><p id="isPasted">Deprecated</p>
+            <p>Use 16dp</p></td>
+        </tr>
+        <tr>
+          <td>16dp</td>
+          <td>--</td>
+          <td>Available</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="Specs">
+    <h2>Tokens & specs</h2>
+    <div>
+      <h3>Button Enabled</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Display Name</th>
+          <th>Token Name</th>
+          <th>Token Value</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>Button container color</td>
+          <td>md.comp.button.container.color</td>
+          <td>#6750A4</td>
+        </tr>
+        <tr>
+          <td>Button container color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.container.color</td>
+          <td>#F3EDF7</td>
+        </tr>
+        <tr>
+          <td>Button container color - toggle (selected)</td>
+          <td>md.comp.button.selected.container.color</td>
+          <td>#6750A4</td>
+        </tr>
+        <tr>
+          <td>Button shadow color</td>
+          <td>md.comp.button.container.shadow-color</td>
+          <td>#000000</td>
+        </tr>
+        <tr>
+          <td>Button elevation</td>
+          <td>md.comp.button.container.elevation</td>
+          <td>0 (None)</td>
+        </tr>
+        <tr>
+          <td>Button label color</td>
+          <td>md.comp.button.label-text.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button label color - toggle (unselected)</td>
+          <td>md.comp.button.label-text.unselected.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button label color - toggle (selected)</td>
+          <td>md.comp.button.label-text.selected.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button icon color</td>
+          <td>md.comp.button.icon.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button icon color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.icon.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button icon color - toggle (selected)</td>
+          <td>md.comp.button.selected.icon.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button container height</td>
+          <td>md.comp.button.container.height</td>
+          <td>40dp</td>
+        </tr>
+        <tr>
+          <td>Button label size</td>
+          <td>md.comp.button.label-text</td>
+          <td>14pt (Medium)</td>
+        </tr>
+        <tr>
+          <td>Button icon size</td>
+          <td>md.comp.button.icon.size</td>
+          <td>20dp</td>
+        </tr>
+        <tr>
+          <td>Button shape round</td>
+          <td>md.comp.button.container.shape.round</td>
+          <td>Circular</td>
+        </tr>
+        <tr>
+          <td>Button shape square</td>
+          <td>md.comp.button.container.shape.square</td>
+          <td>Rounded Rectangle (12dp)</td>
+        </tr>
+        <tr>
+          <td>Button leading space</td>
+          <td>md.comp.button.leading-space</td>
+          <td>24dp</td>
+        </tr>
+        <tr>
+          <td>Button between icon label space</td>
+          <td>md.comp.button.icon-label-space</td>
+          <td>8dp</td>
+        </tr>
+        <tr>
+          <td>Button trailing space</td>
+          <td>md.comp.button.trailing-space</td>
+          <td>24dp</td>
+        </tr>
+        <tr>
+          <td>Button shape pressed morph</td>
+          <td>md.comp.button.pressed.container.shape</td>
+          <td>Rounded Rectangle (8dp)</td>
+        </tr>
+        <tr>
+          <td>Button shape spring animation damping</td>
+          <td>md.comp.button.pressed.container.corner-size.motion.spring.damping</td>
+          <td>0.9</td>
+        </tr>
+        <tr>
+          <td>Button shape spring animation stiffness</td>
+          <td>md.comp.button.pressed.container.corner-size.motion.spring.stiffness</td>
+          <td>1400</td>
+        </tr>
+        <tr>
+          <td>Button selected container shape round</td>
+          <td>md.comp.button.selected.container.shape.round</td>
+          <td>Rounded Rectangle (12dp)</td>
+        </tr>
+        <tr>
+          <td>Button selected container shape square</td>
+          <td>md.comp.button.selected.container.shape.square</td>
+          <td>Circular</td>
+        </tr>
+        <tr>
+          <td>Button focus ring indicator color</td>
+          <td>md.comp.button.focus.indicator.color</td>
+          <td>#625B71</td>
+        </tr>
+        <tr>
+          <td>Button focus ring indicator thickness</td>
+          <td>md.comp.button.focus.indicator.thickness</td>
+          <td>3dp</td>
+        </tr>
+        <tr>
+          <td>Button focus ring outline offset</td>
+          <td>md.comp.button.focus.indicator.outline.offset</td>
+          <td>2dp</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h3>Button Disabled</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Display Name</th>
+          <th>Token Name</th>
+          <th>Token Value</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>Button disabled container color</td>
+          <td>md.comp.button.disabled.container.color</td>
+          <td>#1D1B20</td>
+        </tr>
+        <tr>
+          <td>Button disabled container opacity</td>
+          <td>md.comp.button.disabled.container.opacity</td>
+          <td>0.1</td>
+        </tr>
+        <tr>
+          <td>Button disabled container elevation</td>
+          <td>md.comp.button.disabled.container.elevation</td>
+          <td>0 (None)</td>
+        </tr>
+        <tr>
+          <td>Button disabled label color</td>
+          <td>md.comp.button.disabled.label-text.color</td>
+          <td>#1D1B20</td>
+        </tr>
+        <tr>
+          <td>Button disabled label opacity</td>
+          <td>md.comp.button.disabled.label-text.opacity</td>
+          <td>0.38</td>
+        </tr>
+        <tr>
+          <td>Button disabled icon color</td>
+          <td>md.comp.button.disabled.icon.color</td>
+          <td>#1D1B20</td>
+        </tr>
+        <tr>
+          <td>Button disabled icon opacity</td>
+          <td>md.comp.button.disabled.icon.opacity</td>
+          <td>0.38</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h3>Button Hover State</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Display Name</th>
+          <th>Token Name</th>
+          <th>Token Value</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>Button hovered container state layer color</td>
+          <td>md.comp.button.hovered.state-layer.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button hovered container state layer color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.hovered.state-layer.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button hovered container state layer color - toggle (selected)</td>
+          <td>md.comp.button.selected.hovered.state-layer.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button hovered container state layer opacity</td>
+          <td>md.comp.button.hovered.state-layer.opacity</td>
+          <td>0.08</td>
+        </tr>
+        <tr>
+          <td>Button hovered container elevation</td>
+          <td>md.comp.button.hovered.container.elevation</td>
+          <td>Level 2 (Shadow)</td>
+        </tr>
+        <tr>
+          <td>Button hovered label color</td>
+          <td>md.comp.button.hovered.label-text.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button hovered label color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.hovered.label-text.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button hovered label color - toggle (selected)</td>
+          <td>md.comp.button.selected.hovered.label-text.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button hovered icon color</td>
+          <td>md.comp.button.hovered.icon.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button hovered icon color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.hovered.icon.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button hovered icon color - toggle (selected)</td>
+          <td>md.comp.button.selected.hovered.icon.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h3>Button Focused State</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Display Name</th>
+          <th>Token Name</th>
+          <th>Token Value</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>Button focused container state layer color</td>
+          <td>md.comp.button.focused.state-layer.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button focused container state layer color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.focused.state-layer.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button focused container state layer color - toggle (selected)</td>
+          <td>md.comp.button.selected.focused.state-layer.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button focused container state layer opacity</td>
+          <td>md.comp.button.focused.state-layer.opacity</td>
+          <td>0.1</td>
+        </tr>
+        <tr>
+          <td>Button focused container state layer elevation</td>
+          <td>md.comp.button.focused.container.elevation</td>
+          <td>0 (None)</td>
+        </tr>
+        <tr>
+          <td>Button focused label color</td>
+          <td>md.comp.button.focused.label-text.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button focused label color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.focused.label-text.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button focused label color - toggle (selected)</td>
+          <td>md.comp.button.selected.focused.label-text.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button focused icon color</td>
+          <td>md.comp.button.focused.icon.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button focused icon color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.focused.icon.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button focused icon color - toggle (selected)</td>
+          <td>md.comp.button.selected.focused.icon.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h3>Button Pressed State</h3>
+      <table>
+        <thead>
+        <tr>
+          <th>Display Name</th>
+          <th>Token Name</th>
+          <th>Token Value</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>Button pressed container state layer color</td>
+          <td>md.comp.button.pressed.state-layer.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button pressed container state layer color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.pressed.state-layer.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button pressed container state layer color - toggle (selected)</td>
+          <td>md.comp.button.selected.pressed.state-layer.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button pressed container state layer opacity</td>
+          <td>md.comp.button.pressed.state-layer.opacity</td>
+          <td>0.1</td>
+        </tr>
+        <tr>
+          <td>Button pressed container state layer elevation</td>
+          <td>md.comp.button.pressed.container.elevation</td>
+          <td>0 (None)</td>
+        </tr>
+        <tr>
+          <td>Button pressed label color</td>
+          <td>md.comp.button.pressed.label-text.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button pressed label color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.pressed.label-text.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button pressed label color - toggle (selected)</td>
+          <td>md.comp.button.selected.pressed.label-text.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button pressed icon color</td>
+          <td>md.comp.button.pressed.icon.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        <tr>
+          <td>Button pressed icon color - toggle (unselected)</td>
+          <td>md.comp.button.unselected.pressed.icon.color</td>
+          <td>#49454F</td>
+        </tr>
+        <tr>
+          <td>Button pressed icon color - toggle (selected)</td>
+          <td>md.comp.button.selected.pressed.icon.color</td>
+          <td>#FFFFFF</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="color">
+    <h2>Color</h2>
+    <p>
+      Color values are implemented through design tokens. For designers, this means working with color values that
+      correspond with tokens. In implementation, a color value will be a token that references a value.
+    </p>
+    <p>
+      There are five built-in button color styles: elevated, filled, tonal, outlined, and text
+      The default and toggle buttons use different colors
+      Toggle buttons don’t use the text style
+    </p>
+    <table>
+      <thead>
+      <tr>
+        <th>Button Variant</th>
+        <th>Default</th>
+        <th>Toggle Unselected</th>
+        <th>Toggle Selected</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>
+          <strong>Elevated</strong><br>
+          Container<br>
+          Icon &amp; Label
+        </td>
+        <td>
+          Surface container low<br>
+          Primary
+        </td>
+        <td>
+          Surface container low<br>
+          Primary
+        </td>
+        <td>
+          Primary<br>
+          On primary
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Filled</strong><br>
+          Container<br>
+          Icon &amp; Label
+        </td>
+        <td>
+          Primary<br>
+          On primary
+        </td>
+        <td>
+          Surface container<br>
+          On surface variant
+        </td>
+        <td>
+          Primary<br>
+          On primary
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Tonal</strong><br>
+          Container<br>
+          Icon &amp; Label
+        </td>
+        <td>
+          Secondary container<br>
+          On secondary container
+        </td>
+        <td>
+          Secondary container<br>
+          On secondary container
+        </td>
+        <td>
+          Secondary<br>
+          On secondary
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Outlined</strong><br>
+          Container<br>
+          Icon &amp; Label
+        </td>
+        <td>
+          Outline variant (outline)<br>
+          On surface variant
+        </td>
+        <td>
+          Outline variant (outline)<br>
+          On surface variant
+        </td>
+        <td>
+          Inverse surface<br>
+          Inverse on surface
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Text</strong><br>
+          Icon &amp; Label
+        </td>
+        <td>Primary</td>
+        <td>--</td>
+        <td>--</td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="Shape-morph">
+    <h2>Shape morph</h2>
+    <p>States are visual representations used to communicate the status of a component or interactive element.</p>
+    <div class="spec-grid">
+      <div class="anatomy-card">
+        <h3>Pressed state</h3>
+        <p>When pressed, buttons can morph to become more square. Both round and square buttons should have the same
+          pressed shape.
+
+          The corner radius value differs for each button size.</p>
+      </div>
+      <div class="anatomy-card">
+        <h3>When selected</h3>
+        <p>In addition to changing shape when pressed, toggle buttons also change the resting shape from round
+          (unselected) to square (selected).</p>
+        <p>If the resting unselected shape is square, the selected shape should be round.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="Corner-sizes">
+    <h2>Corner sizes</h2>
+    <div class="table-wrapper">
+      <table style="width:100%">
+        <thead>
+        <tr>
+          <th><br></th>
+          <th style="text-align:center">XS<br></th>
+          <th style="text-align:center">S<br></th>
+          <th style="text-align:center">M<br></th>
+          <th style="text-align:center">L<br></th>
+          <th style="text-align:center">XL<br></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td>A. Round button</td>
+          <td>Full</td>
+          <td>Full</td>
+          <td>Full</td>
+          <td>Full</td>
+          <td>Full</td>
+        </tr>
+        <tr>
+          <td>B. Square button</td>
+          <td>12dp</td>
+          <td>12dp</td>
+          <td>16dp</td>
+          <td>28dp</td>
+          <td>28dp</td>
+        </tr>
+        <tr>
+          <td>C. Pressed state</td>
+          <td>8dp</td>
+          <td>8dp</td>
+          <td>12dp</td>
+          <td>16dp</td>
+          <td>16dp</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</body>
+</html>

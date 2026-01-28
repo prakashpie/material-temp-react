@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+components.d.ts
+nuxt.d.ts
+package.json
+package-lock.json
+public
+.DS_Store
+*.json
