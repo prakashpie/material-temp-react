@@ -7,6 +7,7 @@ Build a high-quality React UI library that implements **Material Design 3** (Mat
 1.  **Headless Primitives**: Use `@headlessui/react`.
 2.  **Material Design 3 Styling**: Default to MD3 specs but it can change to other design system if user doesn't want to use material design at all.
 3.  **Modern Tailwind Workflow**: Tailwind v4 + CSS Variables.
+4.  **All UI config should be in theme folder** For example, if user want to use bootstrap as design system, they should be able to do it by changing the config in theme folder. They can also create their own design system by creating a new folder in theme folder or modify the existing one.
 
 ## 🎨 Token Architecture (New)
 
