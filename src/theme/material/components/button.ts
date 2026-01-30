@@ -8,6 +8,7 @@ export const button = {
         base: 'relative inline-flex items-center justify-center font-medium transition-all duration-200 ease-standard cursor-pointer align-middle select-none',
 
         // 2. Visual Layers (Absolute positioning)
+        outline: 'absolute inset-0 z-0 transition-inherit rounded-[inherit] border-solid border-gray-200',
         background: 'absolute inset-0 z-0 transition-inherit rounded-[inherit]',
         stateLayer: 'absolute inset-0 z-0 rounded-[inherit] transition-colors', // Overlay for hover/active
         ripple: 'z-0', // Ripple component handles its own positioning, usually absolute

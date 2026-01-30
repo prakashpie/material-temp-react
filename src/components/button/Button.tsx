@@ -119,6 +119,9 @@ const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPro
         disabled={loading ? true : props.disabled}
         {...props}
       >
+        {/* Layer 0: Outline */}
+        <span part="outline" className={outline()} aria-hidden="true" />
+
         {/* Layer 1: Background (Color/Border) */}
         <span part="background" className={background()} aria-hidden="true" />
 
